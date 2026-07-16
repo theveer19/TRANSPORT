@@ -1,0 +1,7 @@
+﻿node_modules/
+transport.db
+transport.db-wal
+transport.db-shm
+uploads/*
+server.log
+.env
