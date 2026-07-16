@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FleetDesk — Transport Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="login-screen hidden">
+  <div class="login-brand">
+    <div class="login-brand-inner">
+      <div class="plate plate-lg"><span class="plate-ind">IND</span>FLEET&nbsp;DESK</div>
+      <h1>Your trucks, drivers &amp; money — one screen.</h1>
+      <p>Live GPS tracking, trip &amp; expense records, documents and driver salary, managed properly.</p>
+    </div>
+  </div>
+  <div class="login-form-wrap">
+    <form id="loginForm" class="login-form" autocomplete="off">
+      <h2>Sign in</h2>
+      <p class="muted">Admin or driver login</p>
+      <label>Username<input type="text" id="loginUser" required></label>
+      <label>Password<input type="password" id="loginPass" required></label>
+      <div id="loginError" class="form-error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="plate plate-sm"><span class="plate-ind">IND</span>FLEET DESK</div>
+    </div>
+    <nav id="nav" class="nav"></nav>
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <span id="userName"></span>
+        <span id="userRole" class="role-tag"></span>
+      </div>
+      <button id="btnPassword" class="btn btn-ghost btn-sm">Change password</button>
+      <button id="btnLogout" class="btn btn-ghost btn-sm">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h2 id="pageTitle">Dashboard</h2>
+      <div id="pageActions"></div>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+
+  <nav id="mobileNav" class="mobile-nav"></nav>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
